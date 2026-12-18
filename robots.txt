@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qhu22.github.io/Fighting-Action-Game-Project/sitemap.xml

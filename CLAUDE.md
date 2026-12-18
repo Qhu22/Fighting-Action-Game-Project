@@ -1,0 +1,58 @@
+# 패링 대전 · 픽셀 검객
+
+단일 HTML 도트 패링 대전 게임. 게임 전체가 `index.html` 하나에 있다(빌드 없음). 브라우저로 열면 바로 실행된다.
+배포: GitHub Pages. `main`에 푸시하면 `.github/workflows/pages.yml`이 index.html·manifest·아이콘·videos·sfx만 올린다(tools 제외). 예전 Netlify(`parry-duel-pixel.netlify.app`)는 크레딧 초과로 중단.
+
+## 작업 방식 (사용자 선호)
+- 답은 한국어로, 짧고 모바일에서 읽기 쉽게.
+- 개선안·대규모 패치는 **16인 페르소나 회의**(요청 시 64인)로 진행한다. 페르소나마다 조사와 논리 검증이 들어간 구체적이고 밀도 높은 안건을 낸다. 형식만 채우는 칸은 금지.
+- 다른 게임의 에셋은 복제하지 않는다. 연출 문법만 빌린다.
+
+## 코드 구조 (index.html)
+- `// ===== SIM-START` ~ `// ===== SIM-END`: 60Hz 결정론 시뮬. 렌더·오디오를 참조하면 안 된다(Node 하네스가 이 구간만 뽑아 돌림).
+  - `CHS` 검객 데이터(std/ryu/sera/muh/haru/rian), `kitOf`/`KIT(f)`, `mkF`, `mkS`, `setCh(S,[a,b])`, `PL(S,x1,x2,{a,b})`.
+  - 고유 규칙: `arm` 철갑, `rh` 다단, `tip` 간합, `cnt` 세라 반격 자세, `reuse`/`pbehind` 하루, `bk` 리안 백스텝.
+  - 봇: `AIS` 성격, 숙련도 `k`(난이도 DIFF 입문 .05 ~ 고수 .72).
+  - 강의 `LESSONS`(l1~l10, s1·s2 마무리 쇼케이스).
+- 렌더: `CHRD` 외형, `lookOf(f)`, `drawSprite`, 마무리 연출 `FX`.
+  - **마무리는 `FX.sig`(검객 고유 일섬)로 확정**: `SG` 표(류진 雷閃 · 세라 月下 · 무혁 崩山 · 하루 百影 · 리안 天穿), 시간축 0.06초 백섬 → 1.4초 흑백 → 화면 분할(`SGB=1400`). 구 연출(zoom, issen 등)은 코드만 남아 있고 선택지에는 없다. 예외: 하이라이트의 '최후의 1F'는 `photo`.
+- 게임 층: `ROSTER`, `CHUI`, `selScr`, 아케이드 `ARCB`/`arcOpp`, 도움말 도감 `dexHTML`, 마무리 카드 `finUI`.
+- 디버그: `window.__dbg`.
+
+## 검증 (변경 후 반드시)
+```
+node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
+node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
+node tools/matrix.js 400      # 5x5 상성 매트릭스 (목표 45~56%)
+node tools/mech.js            # 고유 규칙 단위 테스트
+python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
+python3 tools/rec.py s1 s2    # 강의 영상 재녹화 → videos/<id>.mp4 (ffmpeg 필요)
+```
+포스터는 `ffmpeg -ss 1.5 -i videos/<id>.mp4 -frames:v 1 -q:v 4 videos/<id>.jpg`.
+Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(`tools/pw_common.py`).
+
+## v2.2 (14차 회의)
+- 전진 연참 `STR={gS:'gS2',gS2:'gS3'}`: 앞+J 연타 3연격(헛쳐도 이어짐). 급강하 찍기 `aD.dive` + 바닥 튕김(`f.gb`, 이벤트 bounce). 띄우기 gU ky -17.
+- 공중 연격 보너스: 피격자가 공중이면 피해 감소 6%/타, 게이지 1.5배.
+- 역패링: `rpn 2`(3타째부터), `rpw 9`, 상대 기술 시작(칼 번쩍 + !) 뒤 누르면 성공, 이르면 `rpc` 10F 재시도·두 번째는 잠김.
+- 리안 리메이크: 사각 제거, 휘감아 끌기(gS3 kx -7), 창끝 띄우기, 창막(sN), 낙창, 간합 게이지 `tipm`.
+- 온라인: `NET` 모듈(P2P PeerJS + 결정론 락스텝, `netHin`/`netAfter`). 방 코드 4글자, 빠른 매칭은 대기 칸 3개. `#local` 해시 = 같은 브라우저 두 탭(BroadcastChannel) 테스트. 브라우저 테스트 예: 두 탭에서 #local 열고 방 만들기/참가.
+- Claude 미리보기 화면은 WebRTC를 막으므로 온라인은 일반 웹 호스팅에서만 된다.
+
+## 남은 일
+- Netlify 무료 크레딧 초과로 배포가 건너뛰어짐("account credit usage exceeded"). 크레딧이 풀리거나 GitHub Pages로 옮겨 배포.
+- 넷코드 다음 단계: 롤백(GGPO식), 재접속, 관전.
+
+
+## v2.3 (15차 64인 회의)
+- 연격: J 연타 4타 (STR gN/gS→gS2→gS3→gS4), J 입력 12F 버퍼(f.qt), K 10F 버퍼(f.kt), 히트스톱 중 누름 기억(f.lat/f.latq)
+- 추격 도약 aC: 올려베기·승천베기 적중 뒤 J → 낙하 예측 비행, 콤보당 1회 · 공중 연격 ASTR aC→aN→aF→aD
+- 역패링 링: 2타째 피격 시 f.rq=C.rqf(28) → 12F 예고 → 금색 16F(C.rpw) 안에 L = rpDo(). 일찍 1회 8F 쉬고, 2회 잠금
+- 첫 화면 #intro 컷 연출(합성음), 메뉴 뒤엔 검객 숨김, 경기·강의 외엔 입력 0
+- 강의 페이지 = 총정리 영상 videos/guide.mp4 (g1~g6 녹화 후 ffmpeg concat) + 도감 + 조작 + 효과음. 시뮬레이터 UI는 #simKit에 숨김(녹화 도구용)
+- 영상 다시 만들기: python3 tools/rec.py g1 g2 g3 g4 g5 g6 → concat → CHAP 시각 갱신
+- 온라인 버전 키 pds23
+
+
+## v2.3.2
+- 효과음 48개를 index.html 안에 base64(SFXB)로 넣음. index.html을 바로 열면(file://) fetch가 막혀 합성음만 나던 문제 해결. sfx/ 폴더는 원본 보관용
