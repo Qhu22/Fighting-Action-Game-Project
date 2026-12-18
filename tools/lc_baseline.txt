@@ -1,0 +1,26 @@
+g1 0 이동 · 2단 점프 frames 108 done true | 60:jump2
+g1 1 공격 J · 방향 기본기 frames 173 done true | 14:hit(약공격(찌르기)) 64:hit(다리 베기) 115:hit(올려베기)
+g1 2 특수 K frames 89 done true | 14:hit(약공격(찌르기)) 21:cancel(돌파찌르기) 30:rqStart 30:hit(돌파찌르기) 51:rqZone
+g1 3 패링 L frames 114 done true | 25:parry(옆 베기) 51:hit(약공격(찌르기)) 58:cancel(돌파찌르기) 65:rqStart 65:hit(돌파찌르기) 86:rqZone
+g1 4 가드 · 강베기 frames 152 done true | 20:guard(약공격(찌르기)) 88:gbreak(강베기)
+g1 5 질풍참 SHIFT frames 100 done true | 15:dash 38:hit(질풍참)
+g1 6 필살 U frames 219 done true | 23:hit(옆 베기) 35:ultStart 74:ultHit 161:ultFinal
+g2 0 마구 눌러도 4타 frames 119 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:chain(연격 · 삼타) 37:hit(연격 · 삼타) 43:chain(연격 · 사타) 48:rqZone 50:hit(연격 · 사타) 71:rqEnd
+g2 1 띄우고 · 날아올라 · 내리꽂기 frames 217 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:chain(연격 · 삼타) 37:hit(연격 · 삼타) 43:chain(올려베기) 48:rqZone 50:hit(올려베기) 58:chain(추격 도약) 66:hit(추격 도약) 73:chain(공중 회전베기) 77:rqEnd 79:rqStart 79:hit(공중 회전베기) 86:chain(공중 앞베기) 94:hit(공중 앞베기) 102:chain(급강하 찍기) 104:rqZone 108:hit(급강하 찍기) 122:diveLand 126:bounce 127:rqEnd 139:rqStart 139:hit(약공격(찌르기)) 144:chain(연격 · 사타) 151:hit(연격 · 사타) 161:rqZone
+g2 2 슬로 리플레이 frames 217 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:chain(연격 · 삼타) 37:hit(연격 · 삼타) 43:chain(올려베기) 48:rqZone 50:hit(올려베기) 58:chain(추격 도약) 66:hit(추격 도약) 73:chain(공중 회전베기) 77:rqEnd 79:rqStart 79:hit(공중 회전베기) 86:chain(공중 앞베기) 94:hit(공중 앞베기) 102:chain(급강하 찍기) 104:rqZone 108:hit(급강하 찍기) 122:diveLand 126:bounce 127:rqEnd 139:rqStart 139:hit(약공격(찌르기)) 144:chain(연격 · 사타) 151:hit(연격 · 사타) 161:rqZone
+g3 0 링이 닫히면 L frames 154 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:chain(연격 · 삼타) 37:hit(연격 · 삼타) 43:chain(연격 · 사타) 48:rqZone 50:hit(연격 · 사타) 59:rparry(연격 · 사타) 89:hit(약공격(찌르기)) 94:chain(연격 · 이타) 99:rqStart 99:hit(연격 · 이타) 116:rqZone
+g3 1 슬로 리플레이 frames 108 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:chain(연격 · 삼타) 37:hit(연격 · 삼타) 43:chain(연격 · 사타) 48:rqZone 50:hit(연격 · 사타) 59:rparry(연격 · 사타) 107:chain(연격 · 이타)
+g3 2 너무 일찍 → 한 번은 봐줘요 frames 129 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:rpMiss 32:chain(연격 · 삼타) 37:hit(연격 · 삼타) 43:chain(연격 · 사타) 48:rqZone 50:hit(연격 · 사타) 60:rparry(연격 · 사타) 107:chain(연격 · 이타) 112:hit(연격 · 이타) 118:chain(연격 · 삼타) 123:rqStart 123:hit(연격 · 삼타)
+g4 0 칼 맞댐 → 질풍참 튕겨내기 frames 175 done true | 29:clash2 53:dash 74:parry(질풍참) 99:dash 122:hit(질풍참)
+g4 1 이탈 SHIFT frames 95 done true | 16:hit(약공격(찌르기)) 21:chain(연격 · 이타) 26:rqStart 26:hit(연격 · 이타) 32:chain(연격 · 삼타) 35:burst 75:chain(연격 · 이타) 82:chain(연격 · 삼타) 89:chain(연격 · 사타)
+g5 0 류진 · 질풍 숙련 frames 151 done true | 11:dash 34:hit(질풍참) 79:chain(연격 · 이타) 86:chain(연격 · 삼타) 93:chain(연격 · 사타)
+g5 1 세라 · 월하 반격 frames 103 done true | 27:counter(월하 반격) 27:stance(옆 베기)
+g5 2 무혁 · 철갑 frames 86 done true | 16:armor(약공격(찌르기)) 26:hit(산붕격)
+g5 3 하루 · 다단 히트로 철갑 깨기 frames 92 done true | 20:armor(영쇄) 30:armorBreak 30:hit(영쇄) 40:rqStart 40:hit(영쇄) 58:rqZone
+g5 4 하루 · 그림자 흘리기 frames 132 done true | 16:parry(약공격(찌르기)) 38:hit(약공격(찌르기)) 43:chain(연격 · 이타) 46:rqStart 46:hit(연격 · 이타) 51:chain(연격 · 삼타) 54:hit(연격 · 삼타) 59:chain(연격 · 사타) 63:hit(연격 · 사타) 71:chain(연격 · 사타) 73:rqZone 75:hit(연격 · 사타) 96:rqEnd
+g5 5 리안 · 간합과 끌기 frames 123 done true | 18:hit(곧은 찌르기) 24:chain(되돌려 찌르기) 29:rqStart 29:hit(되돌려 찌르기) 34:chain(휘감아 끌기) 39:hit(휘감아 끌기) 45:chain(창끝 띄우기) 50:rqZone 52:hit(창끝 띄우기) 59:chain(추격 도약) 67:hit(추격 도약) 78:rqEnd
+g6 0 류진 · 雷閃 frames 237 done true | 29:hit(옆 베기) 29:ko(옆 베기)[normal]
+g6 1 세라 · 月下 · 질풍참 frames 261 done true | 25:dash 47:hit(질풍참) 47:ko(질풍참)[dash]
+g6 2 무혁 · 崩山 frames 247 done true | 31:hit(옆 베기) 31:ko(옆 베기)[normal]
+g6 3 하루 · 百影 · 질풍참 frames 256 done true | 25:dash 42:hit(질풍참) 42:ko(질풍참)[dash]
+g6 4 리안 · 천창 · 성락 (필살) frames 381 done true | 29:hit(횡소) 41:ultStart 80:ultHit 167:ultFinal 167:ko(천창 · 성락)[ult]
