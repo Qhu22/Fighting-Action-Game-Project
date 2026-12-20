@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://qhu22.github.io/Fighting-Action-Game-Project/sitemap.xml
+Sitemap: https://qhu22.github.io/kyungshinlegend/sitemap.xml
