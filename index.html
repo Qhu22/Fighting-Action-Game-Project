@@ -27,6 +27,7 @@ button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "패링 대전 · 픽셀 검객", "alternateName": ["패링 대전", "패링대전", "픽셀 검객", "픽셀검객", "Parry Duel"], "url": "https://qhu22.github.io/Fighting-Action-Game-Project/", "image": "https://qhu22.github.io/Fighting-Action-Game-Project/videos/guide.jpg", "description": "패링과 콤보로 겨루는 도트 픽셀 1:1 검술 대전 게임. 설치 없이 브라우저에서 무료로, PC·모바일 모두 플레이.", "inLanguage": "ko", "genre": ["격투", "대전", "액션"], "gamePlatform": ["Web browser", "PC", "Mobile"], "playMode": ["SinglePlayer", "MultiPlayer"], "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "패링 대전은 어떤 게임인가요?", "acceptedAnswer": {"@type": "Answer", "text": "패링 대전 · 픽셀 검객은 다섯 검객이 패링과 콤보로 겨루는 도트 픽셀 1:1 검술 대전 게임이에요. 설치 없이 브라우저에서 무료로 바로 할 수 있어요."}}, {"@type": "Question", "name": "모바일에서도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. PC는 키보드로, 모바일은 화면 조작 패드로 플레이해요. 가로 화면을 권장해요."}}, {"@type": "Question", "name": "친구와 온라인 대전은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "온라인 대전에서 '방 만들기'를 누르고 4글자 방 코드를 친구에게 알려 주면 돼요. 모르는 상대와는 '빠른 매칭'으로 붙어요. 서버 없이 두 기기가 직접 연결돼요."}}, {"@type": "Question", "name": "패링은 어떻게 하나요?", "acceptedAnswer": {"@type": "Answer", "text": "상대 공격이 닿기 직전에 L을 누르면 패링이에요. 길게 누르면 가드가 돼요. 맞는 중에는 칼이 번쩍이고 금색 L!이 뜰 때 L을 눌러 역패링으로 콤보를 끊을 수 있어요."}}, {"@type": "Question", "name": "패링 대전 콤보는 어떻게 이어지나요?", "acceptedAnswer": {"@type": "Answer", "text": "J를 연타하면 4타 연격, 앞+J 연타는 연참 3연격이에요. ↑J로 띄운 뒤 J를 누르면 추격 도약으로 공중 연격이 이어지고, 마지막은 급강하 찍기예요. K 특수기로 캔슬하고, 게이지가 100이 되면 U로 필살기를 써요."}}, {"@type": "Question", "name": "어떤 검객이 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "올라운더 류진, 카운터 세라, 철갑으로 버티는 파쇄형 무혁, 그림자 흘리기 난타형 하루, 창끝 거리와 끌어오기의 리안까지 다섯 명이에요. 검객마다 고유 규칙이 하나씩 달라요."}}, {"@type": "Question", "name": "혼자서도 할 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. AI와 3판 2선승 1인 대전(입문~고수 5단계), 다섯 스테이지 아케이드, 체력이 무한한 더미 상대 연습 모드, 고수 AI끼리 붙는 AI 관전이 있어요."}}]}</script>
 </head>
 <body>
 <style>
@@ -47,7 +48,7 @@ button{font:inherit;color:inherit}
 .gvid{width:100%;aspect-ratio:16/9;display:block;background:#000;border-radius:4px;margin-top:8px}
 .chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chap button{min-height:40px;padding:0 12px;border-radius:4px;border:2px solid var(--ln);background:#1d1a35;cursor:pointer;font-size:13.5px;color:var(--ink)}
 .chap button b{font:9px "Press Start 2P";color:var(--ac);margin-right:6px}
-body.lessonMode .stage,body.lessonMode #lobby{display:none}
+body.lessonMode .stage,body.lessonMode #lobby,body.lessonMode #about{display:none}
 #intro{position:fixed;inset:0;z-index:100;background:#07060f;display:flex;align-items:center;justify-content:center}
 #intro.go{background:transparent}#intro canvas{position:absolute;inset:0;width:100%;height:100%}
 #introB{position:relative;min-height:64px;padding:0 40px;border-radius:6px;border:3px solid var(--ac);background:transparent;color:var(--ac);font:700 22px "Noto Sans KR";letter-spacing:.08em;cursor:pointer;box-shadow:0 0 30px rgba(255,211,90,.25)}
@@ -171,6 +172,21 @@ body.pfsOn{overflow:hidden}
     <p class="meta">검객마다 규칙이 하나씩 달라요. 자세한 건 강의 · 도움말의 도감에서.</p>
   </div>
 </section>
+
+<section class="about" id="about" aria-labelledby="abH">
+  <h2 id="abH">패링 대전 · 픽셀 검객이란?</h2>
+  <p><b>패링 대전</b>은 읽고, 기다리고, 한 번에 베는 <b>도트 검술 대전 게임</b>이에요. 상대의 칼끝을 읽어 패링으로 받아치고, 질풍참으로 파고들고, 콤보와 필살로 마무리해요. 설치 없이 브라우저에서 바로, PC·모바일 모두 <b>무료</b>로 플레이할 수 있어요.</p>
+  <p>다섯 검객 <b>류진 · 세라 · 무혁 · 하루 · 리안</b>은 저마다 고유 규칙을 가지고 있어요. 혼자서는 AI 대전·아케이드·연습 모드로, 친구와는 방 코드 하나로 <b>1:1 온라인 대전</b>을 즐길 수 있어요. 콤보와 공략은 강의 메뉴의 총정리 영상과 검객 도감에 담았어요.</p>
+  <h3>자주 묻는 질문</h3>
+  <div class="faq"><details><summary>패링 대전은 어떤 게임인가요?</summary><p>패링 대전 · 픽셀 검객은 다섯 검객이 패링과 콤보로 겨루는 도트 픽셀 1:1 검술 대전 게임이에요. 설치 없이 브라우저에서 무료로 바로 할 수 있어요.</p></details><details><summary>모바일에서도 할 수 있나요?</summary><p>네. PC는 키보드로, 모바일은 화면 조작 패드로 플레이해요. 가로 화면을 권장해요.</p></details><details><summary>친구와 온라인 대전은 어떻게 하나요?</summary><p>온라인 대전에서 '방 만들기'를 누르고 4글자 방 코드를 친구에게 알려 주면 돼요. 모르는 상대와는 '빠른 매칭'으로 붙어요. 서버 없이 두 기기가 직접 연결돼요.</p></details><details><summary>패링은 어떻게 하나요?</summary><p>상대 공격이 닿기 직전에 L을 누르면 패링이에요. 길게 누르면 가드가 돼요. 맞는 중에는 칼이 번쩍이고 금색 L!이 뜰 때 L을 눌러 역패링으로 콤보를 끊을 수 있어요.</p></details><details><summary>패링 대전 콤보는 어떻게 이어지나요?</summary><p>J를 연타하면 4타 연격, 앞+J 연타는 연참 3연격이에요. ↑J로 띄운 뒤 J를 누르면 추격 도약으로 공중 연격이 이어지고, 마지막은 급강하 찍기예요. K 특수기로 캔슬하고, 게이지가 100이 되면 U로 필살기를 써요.</p></details><details><summary>어떤 검객이 있나요?</summary><p>올라운더 류진, 카운터 세라, 철갑으로 버티는 파쇄형 무혁, 그림자 흘리기 난타형 하루, 창끝 거리와 끌어오기의 리안까지 다섯 명이에요. 검객마다 고유 규칙이 하나씩 달라요.</p></details><details><summary>혼자서도 할 수 있나요?</summary><p>네. AI와 3판 2선승 1인 대전(입문~고수 5단계), 다섯 스테이지 아케이드, 체력이 무한한 더미 상대 연습 모드, 고수 AI끼리 붙는 AI 관전이 있어요.</p></details></div>
+</section>
+<style>
+.about{border:2px solid var(--ln);border-radius:6px;background:#110f22;padding:18px;margin:14px 0 4px}
+.about h2{font-size:19px;font-weight:900;margin:0 0 10px}.about h3{font-size:16px;margin:16px 0 8px}
+.about p{margin:0 0 10px;color:var(--ink)}.about b{color:var(--ac)}
+.faq details{border-top:1px solid var(--ln);padding:10px 0}.faq summary{cursor:pointer;font-weight:700;min-height:28px}
+.faq details p{margin:8px 0 0;color:var(--mut)}
+</style>
 
 <style>
 .bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 0}
