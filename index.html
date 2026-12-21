@@ -1934,7 +1934,8 @@ function lsCard(c,Lc){const L=Lc.L,t=Lc.ct,intro=Lc.card==='intro',fin=intro?200
 
 // ===== 입력: 키보드 + 터치 → 같은 가상 컨트롤러 {dx,dy,b} =====
 const KS={},KB={KeyJ:1,KeyK:2,KeyL:4,Space:8,ShiftLeft:16,ShiftRight:16,KeyU:32};let TB=0,SXv=0,SYv=0;
-addEventListener('keydown',e=>{if(mode==='play'&&(e.code==='Space'||e.code.startsWith('Arrow')))e.preventDefault();KS[e.code]=1;});
+function isTyping(e){const t=e&&e.target;if(!t||!t.tagName)return false;if(t.isContentEditable||t.tagName==='TEXTAREA')return true;return t.tagName==='INPUT'&&!/^(range|checkbox|radio|button|submit|reset|color|file)$/i.test(t.type||'');}
+addEventListener('keydown',e=>{if(isTyping(e))return;if(mode==='play'&&(e.code==='Space'||e.code.startsWith('Arrow')))e.preventDefault();KS[e.code]=1;});
 addEventListener('keyup',e=>{KS[e.code]=0;});
 addEventListener('blur',()=>{for(const k in KS)KS[k]=0;TB=0;});
 function readHuman(){
@@ -2150,6 +2151,7 @@ function syncSeg(){for(const b of $('modeSeg').children)b.setAttribute('aria-pre
 $('helpBack').onclick=()=>closeHelp();
 pzB.onclick=()=>{if(GM.st==='match')toPause();else if(GM.st==='pause')resume();};
 addEventListener('keydown',e=>{
+  if(isTyping(e))return;
   if(GM.st==='title'&&!e.repeat&&!e.ctrlKey&&!e.metaKey&&document.activeElement.tagName!=='INPUT'){e.preventDefault();toMenu();return;}
   if((e.code==='Escape'||e.code==='KeyP')&&!LS.cur){if(GM.st==='match'){toPause();e.preventDefault();return;}if(GM.st==='pause'){resume();e.preventDefault();return;}}
   if(!scr.hidden&&['ArrowDown','ArrowUp','KeyW','KeyS','ArrowLeft','ArrowRight','KeyA','KeyD'].includes(e.code)){const bs=[...scr.querySelectorAll('button')],i=bs.indexOf(document.activeElement),d=/Down|KeyS|Right|KeyD/.test(e.code)?1:-1;bs[(i+d+bs.length)%bs.length].focus();e.preventDefault();}
