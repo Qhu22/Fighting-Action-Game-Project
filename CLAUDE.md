@@ -23,7 +23,7 @@
 ```
 node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
 node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
-node tools/matrix.js 400      # 9x9 상성 매트릭스, 코어를 나눠 씀 (목표 45~56%). IDS=muk,ryu 로 일부만
+node tools/matrix.js 300000   # 9x9 상성 매트릭스. 인자는 대진당 프레임 수, 약 30초 (목표 45~56%). IDS=muk,ryu 로 일부만
 node tools/mech.js            # 고유 규칙 단위 테스트
 python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
 python3 tools/rec.py s1 s2    # 강의 영상 재녹화 → videos/<id>.mp4 (ffmpeg 필요)
@@ -88,3 +88,11 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 이펙트 표 `FXB`는 `[w,n,png,h]`. `fxSpr`는 두 층이고, `FXBK`에 적힌 장수만큼 몸 뒤에 그린다. 피격자를 덮는 그림은 뒤 층으로
 - 외부 그림은 CC0나 MIT만. pixelfx(MIT) 저작권 문구가 `FXB` 옆 주석과 docs/licenses/pixelfx.txt에 있으니 지우지 말 것. 변환은 tools/fxpack_px.py
 - 외부 캐릭터 후보와 라이선스는 docs/meeting-17.md의 표
+
+
+## v2.8 (몸 다시 그리기 · docs/meeting-18.md)
+- 렌더만 바뀜(시뮬·온라인 키 `pds24` 그대로). 외부 그림을 통째로 넣는 방식은 장면 수가 적어 끊겨 보여서 뺐다(커밋 d7ea693). 비율과 명암 문법만 참고하고 그림은 직접 그린다
+- 몸은 `drawBody`(부품 `bcap` 원통 · `clo` 다각형 천 · `rib` 흔들리는 천)가 칸 배열 `BPU`에 그리고 `pEnd`가 외곽선·테두리빛을 넣어 찍는다. 겹친 곳 그늘은 `part()`로 부위를 나누면 자동. 외곽선을 손으로 그리지 말 것
+- 비율: 엉덩이 높이 `HY(h)`, 다리 마디 `LEG`, 머리 도트 `HEADS`(키의 1/5 안팎). 검객별 몸·옷은 `BODY`(th·bw·mant·flap·tail 등)
+- 자세가 바뀌면 `smo`/`smoStep`이 `BLN` 틱 동안 이어 준다. `rs` 상태는 `capeStep`에서만 갱신
+- 연속성은 `tools/motion.js`로 잰다(전환 평균 1칸 안팎이면 정상). 멈춘 장면만 보고 판단하지 말 것
