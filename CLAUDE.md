@@ -68,3 +68,8 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 선택 화면 `.scr.sel`: 게임 화면 높이(cqh)에 맞춰 카드가 줄어듦
 - 총정리 영상 `guide.mp4`는 처음 다섯 명만 다룸
 - 온라인 버전 키 pds24
+
+
+## v2.5
+- 외부 CC0 도트 이펙트: `FXB`(명암 4단계 띠) → `fxTint`(색 입힘) → `fxAdd`/`fxSpr`, 이벤트 연결은 `fxEv`, 검객 색은 `fxCol`. 시뮬은 그대로라 온라인 키 pds24 유지
+- 출처와 추가 규칙은 docs/credits.md(CC0만), 변환은 tools/fxpack.py
