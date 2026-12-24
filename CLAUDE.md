@@ -10,12 +10,12 @@
 
 ## 코드 구조 (index.html)
 - `// ===== SIM-START` ~ `// ===== SIM-END`: 60Hz 결정론 시뮬. 렌더·오디오를 참조하면 안 된다(Node 하네스가 이 구간만 뽑아 돌림).
-  - `CHS` 검객 데이터(std/ryu/sera/muh/haru/rian), `kitOf`/`KIT(f)`, `mkF`, `mkS`, `setCh(S,[a,b])`, `PL(S,x1,x2,{a,b})`.
+  - `CHS` 검객 데이터(std/ryu/sera/muh/haru/rian/muk/soya/gaon/byeo), `kitOf`/`KIT(f)`, `mkF`, `mkS`, `setCh(S,[a,b])`, `PL(S,x1,x2,{a,b})`.
   - 고유 규칙: `arm` 철갑, `rh` 다단, `tip` 간합, `cnt` 세라 반격 자세, `reuse`/`pbehind` 하루, `bk` 리안 백스텝.
   - 봇: `AIS` 성격, 숙련도 `k`(난이도 DIFF 입문 .05 ~ 고수 .72).
   - 강의 `LESSONS`(l1~l10, s1·s2 마무리 쇼케이스).
 - 렌더: `CHRD` 외형, `lookOf(f)`, `drawSprite`, 마무리 연출 `FX`.
-  - **마무리는 `FX.sig`(검객 고유 일섬)로 확정**: `SG` 표(류진 雷閃 · 세라 月下 · 무혁 崩山 · 하루 百影 · 리안 天穿), 시간축 0.06초 백섬 → 1.4초 흑백 → 화면 분할(`SGB=1400`). 구 연출(zoom, issen 등)은 코드만 남아 있고 선택지에는 없다. 예외: 하이라이트의 '최후의 1F'는 `photo`.
+  - **마무리는 `FX.sig`(검객 고유 일섬)로 확정**: `SG` 표(류진 雷閃 · 세라 月下 · 무혁 崩山 · 하루 百影 · 리안 天穿 · 묵하 一筆 · 소야 消燈 · 가온 終拍 · 벼리 千鍛), 시간축 0.06초 백섬 → 1.4초 흑백 → 화면 분할(`SGB=1400`). 구 연출(zoom, issen 등)은 코드만 남아 있고 선택지에는 없다. 예외: 하이라이트의 '최후의 1F'는 `photo`.
 - 게임 층: `ROSTER`, `CHUI`, `selScr`, 아케이드 `ARCB`/`arcOpp`, 도움말 도감 `dexHTML`, 마무리 카드 `finUI`.
 - 디버그: `window.__dbg`.
 
@@ -23,7 +23,7 @@
 ```
 node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
 node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
-node tools/matrix.js 400      # 5x5 상성 매트릭스 (목표 45~56%)
+node tools/matrix.js 400      # 9x9 상성 매트릭스, 코어를 나눠 씀 (목표 45~56%). IDS=muk,ryu 로 일부만
 node tools/mech.js            # 고유 규칙 단위 테스트
 python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
 python3 tools/rec.py s1 s2    # 강의 영상 재녹화 → videos/<id>.mp4 (ffmpeg 필요)
@@ -56,3 +56,15 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 
 ## v2.3.2
 - 효과음 48개를 index.html 안에 base64(SFXB)로 넣음. index.html을 바로 열면(file://) fetch가 막혀 합성음만 나던 문제 해결. sfx/ 폴더는 원본 보관용
+
+
+## v2.4 (16차 회의 · docs/meeting-16.md)
+- **화면 고정**: 확대·축소·이동 없음(멀미 의견). 흔들림만 `SHKMAX=2`. `cam`을 다시 넣지 말 것
+- 새 검객 넷. 특정 작품 캐릭터를 본뜨지 않은 자체 창작: 묵하 `muk`(먹자국), 소야 `soya`(등불), 가온 `gaon`(장단), 벼리 `byeo`(달굼)
+  - 놓인 물건 `S.ent`(trap/lamp) → `putEnt`/`entStep`/`trapHit`, 장단 `f.bc`(`onBeat`), 달굼 `f.ht`, 등불 `f.lamp`
+  - 필살 종류 `CP(f).ult` → 시뮬 표 `ULS`, 렌더 `UVB`(뒤)/`UVF`(앞)/`UVC`(글자), 소리 `ultCue`/`ultHitFx`
+  - 자세는 기술의 `pose` → `MPX`. 새 pose를 쓰면 `MPX`에도 꼭 추가
+- 아케이드: 시작할 때 `arcDraw()`로 상대 넷을 뽑음(원래 둘 + 새 둘), 마지막은 그림자 나
+- 선택 화면 `.scr.sel`: 게임 화면 높이(cqh)에 맞춰 카드가 줄어듦
+- 총정리 영상 `guide.mp4`는 처음 다섯 명만 다룸
+- 온라인 버전 키 pds24

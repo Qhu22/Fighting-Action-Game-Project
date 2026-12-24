@@ -9,6 +9,6 @@ function run(ch,vs,route,dist){const S=T.mkS([ch,vs]);S.p[0].x=400;S.p[1].x=400+
  for(let n=0;n<400;n++){T.step(S,[atk,()=>({dx:0,dy:0,b:0})]);for(const e of S.ev)if(e.k==='hit'&&e.i===0){maxn=Math.max(maxn,e.n);if(e.n>=1)dmg+=e.dmg;}}
  return {hits:maxn,dmg,pct:Math.round(dmg/S.p[1].hpM*100)};}
 const R7=[[0,0,1],[0,1,1],[1,0,1],[0,-1,1],[0,0,8],[0,-1,1],[1,0,1],[0,0,1]];
-for(const ch of ['std','ryu','sera','muh','haru','rian'])console.log(ch.padEnd(5),'vs 표준 7연타 경로',JSON.stringify(run(ch,'std',R7,70)), ' vs 무혁',JSON.stringify(run(ch,'muh',R7,70)));
+for(const ch of ['std','ryu','sera','muh','haru','rian','muk','soya','gaon','byeo'])console.log(ch.padEnd(5),'vs 표준 7연타 경로',JSON.stringify(run(ch,'std',R7,70)), ' vs 무혁',JSON.stringify(run(ch,'muh',R7,70)));
 const RH=[[0,0,1],[0,0,1],[0,1,1],[0,1,1],[1,0,1],[1,0,1],[0,-1,1],[0,0,8],[0,-1,1],[1,0,1],[0,0,1],[0,0,1]];
 console.log('haru 재사용 경로',JSON.stringify(run('haru','std',RH,60)));
