@@ -80,3 +80,11 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - `drawSprite`: 몸을 `sbA`에 그림 → `bodyOff`가 달빛 테두리와 1칸 외곽선을 자동으로 만들어 찍음 → 무기는 그 위에 바로. 외곽선을 손으로 그리지 말 것
 - 고정색은 `A_()`로 감싸야 그림자 보스(`SHADOWP.shd`)에서 어두워짐
 - 눈빛은 공격할 때 1점만(얼굴을 덮지 않게)
+
+
+## v2.7 (17차 검토 · docs/meeting-17.md)
+- 자세(렌더만, 시뮬·온라인 키 `pds24` 그대로): 검객별 대기 `IDL`, 막기 각도 `GDA`, 고유 변형 `own(p,f,w,ft)`. 새 검객을 넣으면 셋 다 추가
+- 칼자국은 `pslash`(4색 도트, ImageData 한 번에 그림) + 검객별 `SLP`. canvas `arc`/`fill`로 매끈하게 그리지 말 것. `SLA`에는 틱마다 한 번만 넣는다
+- 이펙트 표 `FXB`는 `[w,n,png,h]`. `fxSpr`는 두 층이고, `FXBK`에 적힌 장수만큼 몸 뒤에 그린다. 피격자를 덮는 그림은 뒤 층으로
+- 외부 그림은 CC0나 MIT만. pixelfx(MIT) 저작권 문구가 `FXB` 옆 주석과 docs/licenses/pixelfx.txt에 있으니 지우지 말 것. 변환은 tools/fxpack_px.py
+- 외부 캐릭터 후보와 라이선스는 docs/meeting-17.md의 표
