@@ -23,7 +23,7 @@
 ```
 node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
 node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
-node tools/matrix.js 300000   # 9x9 상성 매트릭스. 인자는 대진당 프레임 수, 약 30초 (목표 45~56%). IDS=muk,ryu 로 일부만
+node tools/matrix.js 400      # 9x9 상성 매트릭스, 코어를 나눠 씀 (목표 45~56%). IDS=muk,ryu 로 일부만
 node tools/mech.js            # 고유 규칙 단위 테스트
 python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
 python3 tools/rec.py s1 s2    # 강의 영상 재녹화 → videos/<id>.mp4 (ffmpeg 필요)
@@ -68,31 +68,3 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 선택 화면 `.scr.sel`: 게임 화면 높이(cqh)에 맞춰 카드가 줄어듦
 - 총정리 영상 `guide.mp4`는 처음 다섯 명만 다룸
 - 온라인 버전 키 pds24
-
-
-## v2.5
-- 외부 CC0 도트 이펙트: `FXB`(명암 4단계 띠) → `fxTint`(색 입힘) → `fxAdd`/`fxSpr`, 이벤트 연결은 `fxEv`, 검객 색은 `fxCol`. 시뮬은 그대로라 온라인 키 pds24 유지
-- 출처와 추가 규칙은 docs/credits.md(CC0만), 변환은 tools/fxpack.py
-
-
-## v2.6
-- 캐릭터 다시 그림(렌더만, 시뮬·온라인 키 그대로). 머리는 `HEADS` 글자 도트 그림(한 글자 = 한 점), 옷차림은 `FITS`(leg·skirt·slv·gt 등), 명암은 `limb`의 `lit`/`shd`
-- `drawSprite`: 몸을 `sbA`에 그림 → `bodyOff`가 달빛 테두리와 1칸 외곽선을 자동으로 만들어 찍음 → 무기는 그 위에 바로. 외곽선을 손으로 그리지 말 것
-- 고정색은 `A_()`로 감싸야 그림자 보스(`SHADOWP.shd`)에서 어두워짐
-- 눈빛은 공격할 때 1점만(얼굴을 덮지 않게)
-
-
-## v2.7 (17차 검토 · docs/meeting-17.md)
-- 자세(렌더만, 시뮬·온라인 키 `pds24` 그대로): 검객별 대기 `IDL`, 막기 각도 `GDA`, 고유 변형 `own(p,f,w,ft)`. 새 검객을 넣으면 셋 다 추가
-- 칼자국은 `pslash`(4색 도트, ImageData 한 번에 그림) + 검객별 `SLP`. canvas `arc`/`fill`로 매끈하게 그리지 말 것. `SLA`에는 틱마다 한 번만 넣는다
-- 이펙트 표 `FXB`는 `[w,n,png,h]`. `fxSpr`는 두 층이고, `FXBK`에 적힌 장수만큼 몸 뒤에 그린다. 피격자를 덮는 그림은 뒤 층으로
-- 외부 그림은 CC0나 MIT만. pixelfx(MIT) 저작권 문구가 `FXB` 옆 주석과 docs/licenses/pixelfx.txt에 있으니 지우지 말 것. 변환은 tools/fxpack_px.py
-- 외부 캐릭터 후보와 라이선스는 docs/meeting-17.md의 표
-
-
-## v2.8 (몸 다시 그리기 · docs/meeting-18.md)
-- 렌더만 바뀜(시뮬·온라인 키 `pds24` 그대로). 외부 그림을 통째로 넣는 방식은 장면 수가 적어 끊겨 보여서 뺐다(커밋 d7ea693). 비율과 명암 문법만 참고하고 그림은 직접 그린다
-- 몸은 `drawBody`(부품 `bcap` 원통 · `clo` 다각형 천 · `rib` 흔들리는 천)가 칸 배열 `BPU`에 그리고 `pEnd`가 외곽선·테두리빛을 넣어 찍는다. 겹친 곳 그늘은 `part()`로 부위를 나누면 자동. 외곽선을 손으로 그리지 말 것
-- 비율: 엉덩이 높이 `HY(h)`, 다리 마디 `LEG`, 머리 도트 `HEADS`(키의 1/5 안팎). 검객별 몸·옷은 `BODY`(th·bw·mant·flap·tail 등)
-- 자세가 바뀌면 `smo`/`smoStep`이 `BLN` 틱 동안 이어 준다. `rs` 상태는 `capeStep`에서만 갱신
-- 연속성은 `tools/motion.js`로 잰다(전환 평균 1칸 안팎이면 정상). 멈춘 장면만 보고 판단하지 말 것
