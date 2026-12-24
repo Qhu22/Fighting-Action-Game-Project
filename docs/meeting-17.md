@@ -39,7 +39,7 @@
 | 묶음 | 어울리는 검객 | CC0 근거 |
 |---|---|---|
 | Fantasy Warrior, Martial Hero 3, Medieval Warrior Pack 3, Martial Hero | 류진, 무혁, 하루, 묵하 | 묶음에 든 License.txt |
-| Martial Hero 2, Hero Knight | 세라, 여분 | 원본 페이지의 라이선스 칸(검색 요약으로 확인). Hero Knight는 뒤에 라이선스 글을 확인 |
+| Martial Hero 2, Hero Knight | 세라, 여분 | 원본 페이지의 라이선스 칸(검색 요약으로 확인) |
 | Huntress | 리안 | 2차 자료뿐. 원본 확인 필요 |
 | Player 5 (khaledpng) | 소야 | 오픈게임아트 페이지 |
 

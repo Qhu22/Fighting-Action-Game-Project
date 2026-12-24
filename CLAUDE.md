@@ -23,7 +23,7 @@
 ```
 node tools/sim2.js            # 봇 대전 통계 + 마지막 줄 'det true' (결정론)
 node tools/lcheck.js > /tmp/lc.txt && diff tools/lc_baseline.txt /tmp/lc.txt   # 강의 회귀: 모두 done true, 의도한 차이만
-node tools/matrix.js 300000   # 9x9 상성 매트릭스. 인자는 대진당 프레임 수, 약 30초 (목표 45~56%). IDS=muk,ryu 로 일부만
+node tools/matrix.js 400      # 9x9 상성 매트릭스, 코어를 나눠 씀 (목표 45~56%). IDS=muk,ryu 로 일부만
 node tools/mech.js            # 고유 규칙 단위 테스트
 python3 tools/err.py          # 페이지 오류 (Playwright, 결과 [] 이면 정상)
 python3 tools/rec.py s1 s2    # 강의 영상 재녹화 → videos/<id>.mp4 (ffmpeg 필요)
@@ -88,13 +88,3 @@ Playwright는 로컬 서버 없이 route 가로채기로 파일을 서빙한다(
 - 이펙트 표 `FXB`는 `[w,n,png,h]`. `fxSpr`는 두 층이고, `FXBK`에 적힌 장수만큼 몸 뒤에 그린다. 피격자를 덮는 그림은 뒤 층으로
 - 외부 그림은 CC0나 MIT만. pixelfx(MIT) 저작권 문구가 `FXB` 옆 주석과 docs/licenses/pixelfx.txt에 있으니 지우지 말 것. 변환은 tools/fxpack_px.py
 - 외부 캐릭터 후보와 라이선스는 docs/meeting-17.md의 표
-
-
-## v2.8 (외부 검객 그림 + 고유 기술)
-- 검객은 외부 CC0 도트 `HERO`로 그린다(`heroImg` 색 입힘, `heroFr` 상태→장면). `drawSprite` 앞쪽의 옛 그림(`rig` 뒤 몸·무기)은 그림이 아직 안 읽혔을 때만 쓰임. `rig`/`MPX`는 칼자국 위치 계산에 계속 필요
-- 팀 색은 원본의 `#ff00f0`/`#ff00e0` 자리에 들어감. 변환은 tools/heropack.py, 출처는 docs/credits.md
-- 고유 기술(시뮬): `alt`/`ac` → `ALT` 표(lamp·ht3·el·mn·far). 류진 `el` 축전→`BOLT`, 세라 `mn` 달빛→`sS2`, 무혁 `gi` 되갚음+`QK`, 하루 `SHD`, 리안 `sN2` 투창(`S.ent` k:'shot'), 가온 `cl` 서리(맞은 쪽에 쌓임, `ice`), 벼리 `ht` 불씨+`bn` 화상
-- 놓는 기술을 새로 넣으면 `drawEnt`(그림)·`SKP`/`SKC`(소리·색)·`fxEv`에도 추가
-- 가온의 장단과 벼리의 달구기는 없앰. 필살 종류는 frost/flame
-- 온라인 버전 키 pds25
-- 강의 영상(`guide.mp4`)은 옛 그림이라 다시 찍어야 함

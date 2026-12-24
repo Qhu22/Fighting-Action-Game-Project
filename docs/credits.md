@@ -10,24 +10,6 @@
 | zap, blast, spike | 가드 · 폭발 · 바닥 찍기 | [Gothicvania Magic Pack 9](https://opengameart.org/content/gothicvania-magic-pack-9) | ansimuz |
 | wheel, fring, ring | 이탈 · 백열 · 충격 고리 | [Pixel FX Pack](https://opengameart.org/content/pixel-fx-pack) (Pixel FX Designer로 제작) | CodeManu |
 
-## 검객 그림 (CC0)
-
-`tools/heropack.py`로 칼자국을 지우고 색을 바꿔 `index.html`의 `HERO`에 넣었다. 확인일 2026-12-24.
-
-| 검객 | 원본 | 작가 | CC0 근거 |
-|---|---|---|---|
-| 류진 | [Fantasy Warrior](https://luizmelo.itch.io/fantasy-warrior) | LuizMelo | 묶음의 License.txt |
-| 세라 | [Martial Hero 2](https://luizmelo.itch.io/martial-hero-2) | LuizMelo | 원본 페이지의 라이선스 칸과 작가 답글(검색으로 확인, 파일은 없음) |
-| 무혁 | [Martial Hero 3](https://luizmelo.itch.io/martial-hero-3) | LuizMelo | 묶음의 License.txt |
-| 하루 | [Medieval Warrior Pack 3](https://luizmelo.itch.io/medieval-warrior-pack-3) | LuizMelo | 묶음의 License.txt |
-| 리안 | [Huntress](https://luizmelo.itch.io/huntress) | LuizMelo | 묶음의 라이선스 글 |
-| 묵하 | [Martial Hero](https://luizmelo.itch.io/martial-hero) | LuizMelo | 묶음의 License.txt |
-| 소야 | [Player 5](https://opengameart.org/content/player-5) | khaledpng | 오픈게임아트 페이지 |
-| 가온 | [Hero Knight](https://luizmelo.itch.io/hero-knight) | LuizMelo | 묶음의 라이선스 글 |
-| 벼리 | [Medieval King Pack 2](https://luizmelo.itch.io/medieval-king-pack-2) | LuizMelo | 묶음의 라이선스 글 |
-
-itch.io는 자동 접속을 막아서, 그림 파일은 이 묶음을 그대로 담은 공개 GitHub 저장소에서 받았다.
-
 ## MIT
 
 | 이름 | 쓰는 곳 | 원본 | 저작권 |
